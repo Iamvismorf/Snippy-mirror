@@ -7,6 +7,9 @@ pkgs.mkShell {
     clippy
     rust-analyzer
     taplo
+
+    pkg-config
+    libxkbcommon
   ];
 
   RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
