@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
   outputs = {
@@ -13,14 +13,6 @@
         system: fn system nixpkgs.legacyPackages.${system}
       );
   in {
-    packages = forAllSystems (_: pkgs: rec {
-      snippy = pkgs.callPackage ./nix {
-        inherit self;
-        kirigami = pkgs.kdePackages.kirigami;
-      };
-      default = snippy;
-    });
-
     devShells = forAllSystems (_: pkgs: {
       default = import ./shell.nix {
         inherit pkgs;

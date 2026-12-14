@@ -5,3 +5,8 @@ build/
 
 .qmlls.ini
 todo.txt
+
+
+# Added by cargo
+
+/target
